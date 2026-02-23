@@ -4,6 +4,165 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='in-stock.css') }}">
+<style>
+    /* Дополнительные стили для кнопок складов */
+    .warehouse-buttons {
+        display: flex;
+        gap: 30px;
+        justify-content: center;
+        margin: 40px 0 20px;
+        flex-wrap: wrap;
+    }
+
+    .warehouse-btn {
+        flex: 1;
+        min-width: 280px;
+        max-width: 400px;
+        padding: 35px 25px;
+        border-radius: 20px;
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        position: relative;
+        overflow: hidden;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .warehouse-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.7s ease;
+    }
+
+    .warehouse-btn:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 25px 40px rgba(0, 0, 0, 0.4);
+        border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .warehouse-btn:hover::before {
+        left: 100%;
+    }
+
+    .warehouse-btn:active {
+        transform: translateY(-5px) scale(0.98);
+    }
+
+    .warehouse-btn.irkutsk {
+        background: linear-gradient(145deg, #1e4b7a, #0f2c4a);
+        background-size: 200% 200%;
+        animation: gradientShift 8s ease infinite;
+    }
+
+    .warehouse-btn.manchuria {
+        background: linear-gradient(145deg, #8B0000, #4a0000);
+        background-size: 200% 200%;
+        animation: gradientShift 8s ease infinite;
+    }
+
+    @keyframes gradientShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .warehouse-icon {
+        font-size: 64px;
+        margin-bottom: 15px;
+        filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.3));
+        animation: bounce 2s ease infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .warehouse-title {
+        font-size: 32px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .warehouse-subtitle {
+        font-size: 16px;
+        opacity: 0.9;
+        margin-bottom: 15px;
+        letter-spacing: 1px;
+    }
+
+    .warehouse-stats {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        margin-top: 15px;
+        font-size: 14px;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 10px 20px;
+        border-radius: 50px;
+        backdrop-filter: blur(5px);
+    }
+
+    .warehouse-stats span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .btn-click-effect {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        transform: translate(-50%, -50%);
+        transition: width 0.5s, height 0.5s, opacity 0.5s;
+        pointer-events: none;
+        opacity: 0;
+    }
+
+    .warehouse-btn:active .btn-click-effect {
+        width: 300px;
+        height: 300px;
+        opacity: 1;
+        transition: 0s;
+    }
+
+    /* Адаптация для мобильных устройств */
+    @media (max-width: 768px) {
+        .warehouse-buttons {
+            gap: 20px;
+        }
+
+        .warehouse-btn {
+            min-width: 100%;
+            padding: 25px 15px;
+        }
+
+        .warehouse-title {
+            font-size: 24px;
+        }
+
+        .warehouse-icon {
+            font-size: 48px;
+        }
+    }
+</style>
 {% endblock %}
 
 {% block content %}
@@ -15,6 +174,31 @@
             Международная сеть автосалонов CHI AUTO предлагает выгодные цены на новые автомобили
             китайских марок в наличии и под заказ. Надежно, прозрачно, проверено!
         </p>
+    </div>
+
+    <!-- Кнопки складов -->
+    <div class="warehouse-buttons">
+        <!-- Склад в Иркутске -->
+        <a href="https://disk.yandex.ru/i/TCfIpchZtwaUnA" target="_blank" class="warehouse-btn irkutsk" onclick="createRipple(event)">
+            <div class="btn-click-effect"></div>
+            <div class="warehouse-icon">📋</div>
+            <div class="warehouse-title">Склад Иркутск</div>
+            <div class="warehouse-subtitle">Автомобили в наличии</div>
+            <div class="warehouse-stats">
+
+            </div>
+        </a>
+
+        <!-- Склад в Маньчжурии -->
+        <a href="https://disk.yandex.ru/i/tFCYRIk2fa1EmQ" target="_blank" class="warehouse-btn manchuria" onclick="createRipple(event)">
+            <div class="btn-click-effect"></div>
+            <div class="warehouse-icon">📋</div>
+            <div class="warehouse-title">Склад Маньчжурия</div>
+            <div class="warehouse-subtitle">Прямые поставки из Китая</div>
+            <div class="warehouse-stats">
+
+            </div>
+        </a>
     </div>
 
     <!-- Основная информация -->
@@ -163,9 +347,31 @@
 {% block scripts %}
 {{ super() }}
 <script>
+    // Функция для создания эффекта ряби при клике
+    function createRipple(event) {
+        const button = event.currentTarget;
+        const ripple = button.querySelector('.btn-click-effect');
+
+        if (ripple) {
+            ripple.style.width = '0';
+            ripple.style.height = '0';
+            ripple.style.opacity = '0';
+
+            setTimeout(() => {
+                ripple.style.width = '300px';
+                ripple.style.height = '300px';
+                ripple.style.opacity = '1';
+
+                setTimeout(() => {
+                    ripple.style.opacity = '0';
+                }, 300);
+            }, 10);
+        }
+    }
+
     // Анимация появления элементов
     document.addEventListener('DOMContentLoaded', function() {
-        const items = document.querySelectorAll('.benefit-item, .service-item, .city-tag');
+        const items = document.querySelectorAll('.benefit-item, .service-item, .city-tag, .warehouse-btn');
         items.forEach((item, index) => {
             item.style.opacity = '0';
             item.style.transform = 'translateY(20px)';
